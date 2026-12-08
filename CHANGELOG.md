@@ -1,8 +1,38 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/open-badges` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.5.0-alpha - 2026-12-08
+
+Ed25519 credentials are signed with the `alg` `Ed25519`.
+
+### Changed
+
+- Ed25519 keys sign with the `alg` `Ed25519` of RFC 9864, no longer `EdDSA`, which it deprecates:
+  `Ed25519Signer::algorithm()` and `Ed25519Key::algorithm()` return `Ed25519`, `Ed25519Signer::signatureAlgorithm()` is
+  the library's `Ed25519`, and the header of the tokens says `Ed25519`. The signature bytes, and so the
+  `eddsa-rdfc-2022` proofs, are unchanged. `JwtVerifier` and `EddsaRdfc2022` still verify a credential signed with
+  `EdDSA`, and a `VerificationKey` of its own whose `algorithm()` is `EdDSA`, as Ed25519.
+- `RsaKey` and `RsaSigner` read their PEM through an instance of `JWKFactory`, no longer its static methods,
+  deprecated in `web-token/jwt-library` 4.3.0.
+- Requires `phil/safe-http` 0.3.0-alpha, released beside this version; earlier versions are no longer accepted.
+- `CredentialVerifier` takes a PSR-20 clock, `clock:`, last and optional: `verify()` given no moment reads it, or
+  Symfony's `Clock::get()` without one, no longer the system's time. `psr/clock` and `symfony/clock` are required.
+
+### Security
+
+- Requires `web-token/jwt-library` 4.3.1 or later, which fixes three advisories: ECDH-SS no longer reads an RSA private
+  key of a key set as an elliptic curve scalar, PS256, PS384, PS512, RSA-OAEP and RSA1_5 no longer cost seconds without
+  GMP, and the shared headers of a JSON JWE are no longer processed again for each recipient; earlier versions, 4.2
+  included, are no longer accepted. `JwtSigner` no longer calls `JWSBuilder::create()`, deprecated in 4.3.0.
+- `Issuer` refuses a contact address that is none without copying it into the message, which may reach a log:
+  `The issuer's contact address is not an e-mail address.`
+- `SafeHttpFetcher` names a DID document it could not read by the origin of its address alone, `/…` standing for its
+  path, query and fragment. Requires `phil/url` 0.1.6-alpha; earlier versions are no longer accepted.
 
 ## 0.4.1-alpha - 2026-12-01
 
