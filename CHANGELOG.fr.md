@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=22b850db17a91ab919920f19b294a2e0bf7f788be4807dbe8dd438c32d99ec17 -->
+<!-- phil-dev source-sha256=abf590b6ce8b53c5a3dde06f0dd70e44db953ccc497b8f3d83e455bc6cafe1c9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,27 @@ Tous les changements notables de `phil/open-badges` sont consignés dans ce fich
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.5.1-alpha - 2026-12-11
 
-La prochaine version est la 0.5.0-alpha : les attestations Ed25519 sont signées avec l'`alg` `Ed25519`.
+### Ajouté
+
+- La suite de tests RDFC-1.0 du W3C tourne avec les tests, lue dans son manifeste : chaque test d'évaluation et de
+  correspondance passe, le test négatif est refusé, les deux tests en SHA-384 sont sautés. `doc/conformance.md` confronte
+  ce que vérifie le validateur de 1EdTech à ce qu'émet la bibliothèque, et liste les écarts.
+
+### Corrigé
+
+- La canonicalisation compte un quad une seule fois pour un nœud anonyme qui en occupe deux places, son sujet et son
+  objet par exemple, comme le fait RDFC-1.0 : un tel jeu de données pouvait recevoir d'autres étiquettes que celles des
+  autres implémentations, et donc une preuve `eddsa-rdfc-2022` qu'une autre implémentation ne vérifierait pas.
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.5.0-alpha - 2026-12-08
+
+Les attestations Ed25519 sont signées avec l'`alg` `Ed25519`.
 
 ### Modifié
 
