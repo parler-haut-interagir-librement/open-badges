@@ -6,6 +6,20 @@ All notable changes to `phil/open-badges` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.2-alpha - 2026-12-16
+
+### Changed
+
+- Requires `phil/safe-http` 0.5 and `phil/url` 0.2, the minor versions published on 2026-12-15, and no earlier ones.
+
+### Security
+
+- A document secured with `eddsa-rdfc-2022` verifies only when the period its signed dataset states of the credential
+  is its `validFrom` and `validUntil` strings: an expiry signed under the full IRI of the property, under an alias of
+  a local context or as a value object was left out of the check of the period, so that an expired credential
+  verified.
+- Requires `phil/safe-http` 0.5.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.5.1-alpha - 2026-12-11
 
 ### Added

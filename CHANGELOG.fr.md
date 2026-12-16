@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=abf590b6ce8b53c5a3dde06f0dd70e44db953ccc497b8f3d83e455bc6cafe1c9 -->
+<!-- phil-dev source-sha256=77e836c034038fe9849964f6e1fe968935f8cef56cc4dbe83d821e13ebcdb561 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/open-badges` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.2-alpha - 2026-12-16
+
+### Modifié
+
+- Exige `phil/safe-http` 0.5 et `phil/url` 0.2, les versions mineures publiées le 2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Un document sécurisé par `eddsa-rdfc-2022` ne se vérifie que si la période que son jeu de données signé énonce du
+  titre est ses chaînes `validFrom` et `validUntil` : une expiration signée sous l'IRI complet de la propriété, sous un
+  alias d'un contexte local ou en objet de valeur échappait à la vérification de la période, si bien qu'un titre expiré
+  se vérifiait.
+- Exige `phil/safe-http` 0.5.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.5.1-alpha - 2026-12-11
 
