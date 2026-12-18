@@ -30,13 +30,14 @@
         "ext-sodium": "*",
         "ext-zlib": "*",
         "phil/safe-http": "^0.5.1@dev",
-        "phil/url": "^0.2@dev",
+        "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.2",
         "symfony/service-contracts": "^3.8",
         "web-token/jwt-library": "^4.3.1"
     },
     "require-dev": {
+        "opis/json-schema": "^2.6.3",
         "phpunit/phpunit": "^13.4",
         "symfony/http-client": "^8.2.2",
         "symfony/http-client-contracts": "^3.8"
@@ -55,7 +56,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.5.x-dev"
+            "dev-main": "0.6.x-dev"
         }
     }
 }
