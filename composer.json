@@ -29,7 +29,7 @@
         "ext-openssl": "*",
         "ext-sodium": "*",
         "ext-zlib": "*",
-        "phil/safe-http": "^0.5.1@dev",
+        "phil/safe-http": "^0.5.1@dev || ^0.6@dev",
         "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.2",
@@ -41,6 +41,9 @@
         "phpunit/phpunit": "^13.4",
         "symfony/http-client": "^8.2.2",
         "symfony/http-client-contracts": "^3.8"
+    },
+    "conflict": {
+        "spomky-labs/pki-framework": "<1.6.5"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -56,7 +59,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.6.x-dev"
+            "dev-main": "0.7.x-dev"
         }
     }
 }

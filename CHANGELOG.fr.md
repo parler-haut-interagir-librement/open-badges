@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=8de296bb07c8e46d7e42ed6c4a0d1446abc9630bd680b9b3aa31af18b7cade3b -->
+<!-- phil-dev source-sha256=114ef1757c2e1bf227880dc02cfe14df3ab451eaf30a59f92e8f95a4af2ebbe8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/open-badges` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.7.0-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Sécurité
+
+- Refuse `spomky-labs/pki-framework` avant la 1.6.5, que `web-token/jwt-library` installe : les versions antérieures
+  ont des avis de sécurité, le dernier `GHSA-p4fv-3wh4-fgcj` du 2026-12-23, par lequel une chaîne de certificats coûte
+  des secondes de processeur.
+- Un document sécurisé par `eddsa-rdfc-2022` ne se vérifie que si ses clés disent ce que couvre sa signature. La
+  signature porte sur le jeu de données RDF, alors que le document est lu par ses clés courtes : le titulaire d'un titre
+  authentique pouvait montrer un autre nom, un autre destinataire ou aucun état, et garder la signature :
+  - ses contextes sont des URL, Verifiable Credentials 2.0 en premier : un contexte écrit dans le document, dans un de
+    ses nœuds ou dans sa preuve est refusé, car il pouvait donner un autre sens à `name` ou à `identityHash` ;
+  - un nœud dont deux clés donnent l'identifiant, `@id` à côté d'`id`, est refusé, à la signature aussi, comme un
+    `@list` accompagné d'autres clés ;
+  - une propriété ou un type pour lequel les contextes ont un terme est écrit avec ce terme : un titre révoqué dont le
+    `credentialStatus` était écrit sous son IRI complet se vérifiait sans état à lire.
+
+  Un titre émis par la bibliothèque se vérifie comme avant ; les [notes de mise à niveau](doc/fr/upgrading.md) disent ce
+  que doit suivre le document d'un autre émetteur.
 
 ## 0.6.0-alpha - 2026-12-18
 
